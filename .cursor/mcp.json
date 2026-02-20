@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/your/project"
+      ],
+      "description": "Access to project filesystem for reading/writing files"
+    },
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git"
+      ],
+      "description": "Git operations and repository information"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://user:password@localhost:5432/dbname"
+      ],
+      "description": "PostgreSQL database access (configure with your connection string)",
+      "disabled": true
+    },
+    "browserbase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@browserbasehq/mcp-server-browserbase"
+      ],
+      "env": {
+        "BROWSERBASE_API_KEY": "your_api_key_here",
+        "BROWSERBASE_PROJECT_ID": "your_project_id_here"
+      },
+      "description": "Browser automation for testing and web scraping",
+      "disabled": true
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@firecrawl/mcp-server"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "your_api_key_here"
+      },
+      "description": "Web scraping and structured data extraction",
+      "disabled": true
+    }
+  },
+  "comment": "Enable MCP servers by removing 'disabled: true' and configuring credentials"
+}
