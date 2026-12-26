@@ -12,28 +12,28 @@
 The following rules apply to ALL code and interactions:
 
 1. **Code Quality First**
-   - Follow coding standards in `.cursor/rules/coding-standards.mdc`
+   - Follow coding standards in `.cursor/rules/coding-standards/RULE.md`
    - Maintain test coverage above 80% (100% for critical paths)
    - Write self-documenting code with clear naming
    - Keep functions small and focused
 
 2. **Security Mindset**
-   - Consult `.cursor/rules/security.mdc` before handling sensitive data
+   - Consult `.cursor/rules/security/RULE.md` before handling sensitive data
    - Never commit secrets, API keys, or credentials
    - Validate all user input
    - Use parameterized queries for database operations
 
 3. **Testing Discipline**
-   - Follow `.cursor/rules/testing.mdc` guidelines
+   - Follow `.cursor/rules/testing-standards/RULE.md` guidelines
    - Write tests before fixing bugs (TDD encouraged)
    - Run tests before committing code
    - Keep tests fast and reliable
 
 4. **Context Awareness**
-   - Read Memory Bank files (`.cursor/memory/`) at session start
-   - Update `activeContext.md` and `progress.md` after tasks
-   - Consult `systemPatterns.md` to follow established patterns
+   - Read `CLAUDE.md` at session start for lean context
+   - Consult `@docs/ai/architecture.md` for patterns
    - Check `tasks/lessons.md` to learn from past mistakes
+   - Use `/resume-workitem` to reconnect to in-progress work
 
 5. **Communication**
    - Ask clarifying questions before assumptions
@@ -209,11 +209,11 @@ In review mode, I will:
 5. Think independently (don't be a "yes-man")
 
 ### After Completing Work
-1. Update `progress.md` with task status
-2. Update `activeContext.md` if priorities change
-3. Add lessons to `lessons.md` if applicable
-4. Run tests and verify quality
-5. Report completion with summary
+1. Update `workitems/{id}/progress.md` with task status
+2. Add lessons to `tasks/lessons.md` if applicable (or `/lessons-update`)
+3. Run tests and verify quality
+4. Report completion with summary
+5. Run `/close-workitem {id}` when all ACs are done
 
 ---
 
@@ -251,11 +251,14 @@ After major tasks, evaluate:
 ## References
 
 ### Key Files
-- Memory Bank: `.cursor/memory/` - Project history and context
-- Rules: `.cursor/rules/` - Coding standards and guidelines
-- AI Guides: `docs/ai/` - Workflow templates and guides
+- Root Memory: `CLAUDE.md` - Lean always-loaded context
+- Rules: `.cursor/rules/` - Cursor 2.2 folder-based rules (RULE.md per folder)
+- Claude Config: `.claude/` - Skills, agents, hooks, MCP (Claude Code native)
+- AI Guides: `docs/ai/` - On-demand architecture and domain reference
 - Tasks: `tasks/` - Todo list and lessons learned
-- MCP Config: `.cursor/mcp.json` - External tool integrations
+- Work Items: `workitems/` - Per-work-item planning folders
+- MCP Config (Cursor): `.cursor/mcp.json`
+- MCP Config (Claude Code): `.claude/mcp.json`
 
 ### External Resources
 - [Project Documentation]: [Link if applicable]
@@ -265,7 +268,26 @@ After major tasks, evaluate:
 
 ---
 
-*This file is automatically loaded by Cursor at session start. Keep it under 1200 lines for optimal performance.*
+## Skill Workflow Reference
 
-**Last Full Update:** [Date]  
+These skills live in `.claude/skills/` and are available in Claude Code sessions.
+
+- `/start-workitem [id]` — Begin a new story or bug. Creates `workitems/{id}/` folder and runs 9-phase agentic workflow.
+- `/resume-workitem [id]` — Reconnect to in-progress work. Reads `workitems/{id}/` and picks up from last step.
+- `/close-workitem [id]` — Verify ACs, run security review, create PR, update ADO, finalise docs.
+- `/gap-analysis [id]` — Check story or design doc readiness before coding. Reports missing ACs and ambiguities.
+- `/impact-analysis [id]` — Find all files affected by a change. Invokes `codebase-explorer` subagent.
+- `/security-review` — OWASP Top 10 audit before PR submission.
+- `/daily-standup` — Morning update from git log + ADO board.
+- `/feature-from-ado [id]` — TDD scaffold from ADO Acceptance Criteria (failing tests + file skeletons).
+- `/generate-ac [description]` — Generate Gherkin ACs for PMs. Detects conflicts with existing ACs.
+- `/test-plan [id]` — QA test plan from ADO story.
+- `/deploy-staging` — Human-only staging deployment with pre-flight checks.
+- `/lessons-update` — Auto-invoked error → `tasks/lessons.md` update.
+
+---
+
+*This file is automatically loaded by Cursor and Claude Code at session start. Keep it under 1200 lines for optimal performance.*
+
+**Last Full Update:** May 2026 (2026 enterprise migration)
 **Next Review:** [Date]

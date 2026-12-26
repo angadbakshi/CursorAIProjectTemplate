@@ -1,0 +1,159 @@
+# ─── Claude Code — local session files (never commit) ────────────────────────
+CLAUDE.local.md
+**/CLAUDE.local.md
+.claude/session-context.md
+.claude/session-context.*.md
+
+# ─── Audit logs ───────────────────────────────────────────────────────────────
+# Team decision: commit audit logs for compliance, or uncomment to ignore for privacy
+# .claude/audit/
+
+# ─── ADO / Azure credentials ─────────────────────────────────────────────────
+.azure-devops.json
+.azure.json
+
+# ─── Environment secrets ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.staging.local
+.env.production.local
+# Keep .env.example committed (contains only descriptions, never real values)
+!.env.example
+
+# ─── Test results ─────────────────────────────────────────────────────────────
+TestResults/
+*.trx
+coverage/
+*.lcov
+.nyc_output/
+
+# ─── Build outputs ────────────────────────────────────────────────────────────
+bin/
+obj/
+dist/
+out/
+build/
+.angular/
+.next/
+.nuxt/
+.output/
+
+# ─── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+jspm_packages/
+bower_components/
+
+# ─── Package manager caches ───────────────────────────────────────────────────
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.pnpm-store/
+
+# ─── Editor / IDE ─────────────────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/*.code-snippets
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── .NET specific ────────────────────────────────────────────────────────────
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.nupkg
+*.snupkg
+.vs/
+publish/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ─── Certificates & keys ──────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+# Exception: public certificates that are intentionally committed
+!*.public.pem
+.ai/loop-runs/
+
+# backup-script defaults
+.DS_Store
+node_modules/
+.next/
+.next-*/
+.angular/
+.venv/
+.venv-*/
+venv/
+__pycache__/
+dist/
+build/
+.dart_tool/
+.gradle/
+Pods/
+*.pack
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+credentials.json
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore

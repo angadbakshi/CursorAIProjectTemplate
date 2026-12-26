@@ -1,57 +1,45 @@
 {
-  "mcpServers": {
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "azure-devops-pat",
+      "description": "Azure DevOps Personal Access Token",
+      "password": true
+    }
+  ],
+  "servers": {
     "filesystem": {
       "command": "npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-filesystem",
         "/path/to/your/project"
-      ],
-      "description": "Access to project filesystem for reading/writing files"
+      ]
     },
     "git": {
       "command": "npx",
       "args": [
         "-y",
         "@modelcontextprotocol/server-git"
-      ],
-      "description": "Git operations and repository information"
+      ]
     },
-    "postgres": {
+    "azure-devops": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-postgres",
-        "postgresql://user:password@localhost:5432/dbname"
-      ],
-      "description": "PostgreSQL database access (configure with your connection string)",
+      "args": ["-y", "@azure-devops/mcp"],
+      "env": {
+        "AZURE_DEVOPS_ORG": "your-org-name",
+        "AZURE_DEVOPS_PAT": "${input:azure-devops-pat}"
+      },
       "disabled": true
     },
-    "browserbase": {
+    "azure": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@browserbasehq/mcp-server-browserbase"
-      ],
+      "args": ["-y", "@azure/mcp"],
       "env": {
-        "BROWSERBASE_API_KEY": "your_api_key_here",
-        "BROWSERBASE_PROJECT_ID": "your_project_id_here"
+        "AZURE_SUBSCRIPTION_ID": "your-subscription-id",
+        "AZURE_TENANT_ID": "your-tenant-id"
       },
-      "description": "Browser automation for testing and web scraping",
-      "disabled": true
-    },
-    "firecrawl": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@firecrawl/mcp-server"
-      ],
-      "env": {
-        "FIRECRAWL_API_KEY": "your_api_key_here"
-      },
-      "description": "Web scraping and structured data extraction",
       "disabled": true
     }
-  },
-  "comment": "Enable MCP servers by removing 'disabled: true' and configuring credentials"
+  }
 }
